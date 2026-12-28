@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media 101 | Samson Properties HQ2U Resource Hub</title>
+<meta name="description" content="Your digital toolkit for building trust, creating meaningful content and generating real estate leads through social media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="topbar">
+  <button class="btn ghost small" id="menu-btn" aria-label="Open navigation menu">Menu</button>
+  <img class="topbar-logo" src="assets/samson-logo-blue.png" alt="Samson Properties"><span class="wordmark topbar-label">| HQ2U</span>
+</div>
+
+<div id="app">
+  <aside id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <img class="sidebar-logo" src="assets/samson-logo-blue.png" alt="Samson Properties">
+      <p class="sidebar-subtitle">HQ2U | Social Media 101<br>Digital Resource Hub</p>
+    </div>
+    <input type="search" id="global-search" placeholder="Search resources..." aria-label="Search resources">
+    <div id="search-results"></div>
+    <nav id="main-nav"></nav>
+    <div class="card" style="box-shadow:none">
+      <strong>Your saved work</strong>
+      <p class="small muted">Worksheets, checklists and favorites save in this browser on this device. Nothing is sent anywhere.</p>
+      <button class="btn ghost small" id="reset-all">Reset saved work</button>
+          </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="modules.js"></script>
+<script>Hub.init();</script>
+</body>
+</html>
