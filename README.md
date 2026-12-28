@@ -68,3 +68,4 @@ See the Dec 28, 2026 edit round: 10 sections, no progress or completion tracking
 - Full inspiration library: `https://samsonproperties-socialmedia.github.io/social-media-101/#inspiration`
 
 The prompt links open the AI Prompt Library, expand or highlight the prompt, and scroll to its copy button. The same prompt cards also appear in Section 01. The intro-examples and inspiration links open Section 02 and scroll to and highlight that part of the inspiration library. Do not rename these anchor IDs, or printed QR codes will break.
+- QR code guidance (Section 07, with a short reminder in Section 01): `https://samsonproperties-socialmedia.github.io/social-media-101/#qr-codes`

@@ -165,6 +165,16 @@ register("m07",()=>moduleHead(D.modules[6])+`
     <div><strong>Conversion</strong><br><span class="small">DMs, inquiry forms and appointments</span></div>
     <div><strong>Relationship</strong><br><span class="small">Personal follow-up, client relationships and referrals</span></div>
   </div>
+  <div class="card anchor-card" id="qr-codes"><span class="pill">Remove friction</span><h2>QR codes do not work on social media</h2>
+  <p>Think about how someone is seeing your post. They are already on their phone. They cannot scan a QR code on the same screen they are looking at, and they are not going to grab a second phone or screenshot your post and figure out how to scan it later. Every extra step loses people.</p>
+  <p><strong>On social media, use only two funnels:</strong></p>
+  <ul><li><strong>Tap the link in bio.</strong> One tap takes them straight to your page, form or resource.</li>
+  <li><strong>Comment a keyword to get a DM.</strong> For example: "Comment BUYER and I will send you the guide." The resource lands in their messages.</li></ul>
+  <div class="grid c2">
+    <div><h3>Do not put QR codes on</h3><ul><li>Facebook posts or graphics</li><li>Instagram posts, Reels, Stories or carousels</li><li>TikTok videos or graphics</li><li>Any flyer-style image you are posting to social media</li></ul></div>
+    <div><h3>QR codes are great on</h3><ul><li>Printed flyers, postcards and signs</li><li>Open house sheets and business cards</li><li>Presentation slides shown on a screen</li><li>YouTube videos people watch on a TV, where they can point their phone at the screen</li></ul></div>
+  </div>
+  <p><strong>The simple test:</strong> can the person point their phone camera at it? If they are viewing on their phone, the answer is no, so use tap link in bio or comment to DM. If it is printed, on a TV, or on a screen across the room, a QR code is perfect. <a class="small" href="#qr-codes">Direct link to this guidance</a></p></div>
   <div class="card"><h2>ManyChat automation, step by step</h2>
   <p><strong>Example:</strong> you publish a first-time homebuyer Reel. Your CTA says: "Comment BUYER and I will send you my free homebuyer's guide." The keyword triggers an automated DM, the DM delivers the resource, the recipient can optionally submit an inquiry, and you follow up personally with interested prospects who have consented.</p>
   <ol><li>Create a ManyChat account and connect an eligible Instagram or Facebook professional account.</li>
@@ -355,7 +365,7 @@ let current="home";
 function renderNav(){
   $("#main-nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}" class="${n[0]===current?"active":""}">${n[2]?`<span class="num">${n[2]}</span>`:""}${esc(n[1])}</a>`).join("");
 }
-const ANCHOR_ROUTES={"prompt-02":"m04","prompt-bio-quick":"m04","intro-examples":"m02","inspiration":"m02"};
+const ANCHOR_ROUTES={"prompt-02":"m04","prompt-bio-quick":"m04","intro-examples":"m02","inspiration":"m02","qr-codes":"m07"};
 function show(id,anchor){
   if(!VIEWS[id]) id="home";
   current=id;

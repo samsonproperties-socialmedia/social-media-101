@@ -181,7 +181,12 @@ story = [P("The social media funnel", "h2")] + bullets([
  "<b>Trust:</b> educational content, personality and expertise.",
  "<b>Interest:</b> profile visits, Stories, Highlights and engagement.",
  "<b>Conversion:</b> DMs, inquiry forms and appointments.",
- "<b>Relationship:</b> personal follow-up, client relationships and referrals."]) + [P("ManyChat comment-to-DM guide", "h2"),
+ "<b>Relationship:</b> personal follow-up, client relationships and referrals."]) + [P("QR codes do not work on social media", "h2"),
+ P("People viewing your post are already on their phone. They cannot scan a QR code on the same screen they are looking at, and they are not going to grab a second phone or screenshot your post to scan it later. Every extra step loses people, so remove as much friction as possible."),
+ P("On social media, use only two funnels: <b>tap the link in bio</b>, or <b>comment a keyword to get a DM</b>, for example, Comment BUYER and I will send you the guide.")] + bullets([
+ "<b>Do not put QR codes on</b> Facebook, Instagram or TikTok posts, Reels, Stories, carousels or any flyer-style graphic you post to social media.",
+ "<b>QR codes are great on</b> printed flyers, postcards, signs, open house sheets, business cards, presentation slides, and YouTube videos people watch on a TV.",
+ "<b>The simple test:</b> can the person point their phone camera at it? Viewing on a phone means no, so use tap link in bio or comment to DM. Printed, on a TV, or on a screen across the room means a QR code is perfect."]) + [P("ManyChat comment-to-DM guide", "h2"),
  P("Example: publish a first-time homebuyer Reel with the CTA, Comment BUYER and I will send you my free homebuyer's guide. The keyword triggers an automated DM that delivers the resource. The recipient can optionally submit an inquiry, and you follow up personally with people who consented.")] + bullets([
  "Connect an eligible Instagram or Facebook professional account in ManyChat: " + link("https://manychat.com"),
  "Choose the comment-to-DM trigger and select your post.",

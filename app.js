@@ -370,6 +370,8 @@ register("m01",()=>{
   <div class="card"><h3>Instagram Highlights</h3>
   <p>Highlights keep valuable Stories on your profile beyond their original 24-hour availability. Recommended categories: Meet Me, Buy With Me, List With Me, Client Love, Local Life and Personal Interests. You can add Travel, Family, Fitness, Faith, Fashion, Pets, Food, Hobbies or Giving Back.</p>
   <p>Clickable Story link stickers can send visitors to buyer inquiry forms, seller inquiry forms, home searches, home valuations, consultation booking pages and client resources. Keep Highlights current, remove expired information, and get permission before sharing client content.</p></div>
+  <div class="card"><h3>Your link in bio is the funnel. QR codes are not.</h3>
+  <p>People viewing your post are already on their phone, so they cannot scan a QR code on their own screen. Nobody is grabbing a second phone or screenshotting your post to scan it later. On Facebook, Instagram and TikTok, send people one of two ways: <strong>tap the link in bio</strong>, or <strong>comment a keyword to get a DM</strong>. Save QR codes for printed flyers, signs, slides and TV screens. <a href="#qr-codes">See when and where to use QR codes</a>.</p></div>
   ${footer()}`;
 });
 
