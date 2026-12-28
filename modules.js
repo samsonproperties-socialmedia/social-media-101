@@ -82,6 +82,7 @@ register("m04",()=>{
   <p class="muted">Search or filter, then copy. Replace bracketed placeholders like [MARKET] with your details before sending.</p>
   <input type="search" id="prompt-search" placeholder="Search prompts..." aria-label="Search prompts">
   <div class="filters" id="prompt-filters">${cats.map((c,i)=>`<button class="chip ${i===0?"on":""}" data-prompt-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div class="card anchor-card" id="prompt-bio-quick"><span class="pill">Personal branding</span><h2>Quick Instagram bio prompt</h2><p style="white-space:pre-line">${esc(D.quickBioPrompt)}</p>${copyBtn(D.quickBioPrompt,"Copy prompt")} <a class="small" href="#prompt-bio-quick">Direct link to this prompt</a></div>
   <div id="prompt-list"></div>
   <div class="card"><h2>Using AI effectively</h2>
   <p>Use AI behind the scenes for brainstorming, organization, research assistance, scripting, captions, content planning, editing assistance and performance analysis. Keep the human-facing content human: authentic photographs, original video footage and your personal experiences.</p>
@@ -353,13 +354,29 @@ let current="home";
 function renderNav(){
   $("#main-nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}" class="${n[0]===current?"active":""}">${n[2]?`<span class="num">${n[2]}</span>`:""}${esc(n[1])}</a>`).join("");
 }
-function show(id){
+const ANCHOR_ROUTES={"prompt-02":"m04","prompt-bio-quick":"m04"};
+function show(id,anchor){
   if(!VIEWS[id]) id="home";
   current=id;
   $("#main").innerHTML=`<section class="view on" id="view-${id}">${VIEWS[id]()}</section>`;
   renderNav(); bindView(id);
-  window.scrollTo(0,0);
   $("#sidebar").classList.remove("open");
+  if(anchor){
+    requestAnimationFrame(()=>setTimeout(()=>{
+      const el=document.getElementById(anchor);
+      if(!el){window.scrollTo(0,0);return;}
+      if(el.tagName==="DETAILS") el.open=true;
+      el.classList.add("anchor-flash");
+      if(el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); else window.scrollTo(0,el.offsetTop-96);
+      setTimeout(()=>el.classList.remove("anchor-flash"),2400);
+    },30));
+  }else window.scrollTo(0,0);
+}
+function showFromHash(){
+  const hash=(location.hash||"#home").slice(1);
+  if(ANCHOR_ROUTES[hash]) return show(ANCHOR_ROUTES[hash],hash);
+  if(/^prompt-\d{2}$/.test(hash)) return show("m04",hash);
+  return show(hash);
 }
 function refreshCheckProgress(){ /* Checkmarks save silently. No progress tracking. */ }
 function bindView(id){
@@ -424,8 +441,9 @@ function bindPrompts(){
   const render=()=>{
     const q=($("#prompt-search").value||"").toLowerCase();
     const list=D.prompts.map((p,i)=>({p,i})).filter(x=>(promptCat==="All"||x.p[1]===promptCat)&&(x.p[0]+" "+x.p[2]).toLowerCase().includes(q));
-    $("#prompt-list").innerHTML=list.length?list.map(x=>`<details ${x.i===0?"open":""}><summary>Prompt ${String(x.i+1).padStart(2,"0")}: ${esc(x.p[0])} <span class="pill">${esc(x.p[1])}</span></summary>
-      <p style="white-space:pre-line">${esc(x.p[2])}</p>${copyBtn(x.p[2],"Copy prompt")}</details>`).join("")
+    const target=(location.hash||"").slice(1);
+    $("#prompt-list").innerHTML=list.length?list.map(x=>{const pid="prompt-"+String(x.i+1).padStart(2,"0");return `<details class="anchor-card" id="${pid}" ${x.i===0||target===pid?"open":""}><summary>Prompt ${String(x.i+1).padStart(2,"0")}: ${esc(x.p[0])} <span class="pill">${esc(x.p[1])}</span></summary>
+      <p style="white-space:pre-line">${esc(x.p[2])}</p>${copyBtn(x.p[2],"Copy prompt")} <a class="small" href="#${pid}">Direct link to this prompt</a></details>`;}).join("")
       :`<p class="muted">No prompts match your search.</p>`;
   };
   $("#prompt-search").addEventListener("input",render);
@@ -471,9 +489,8 @@ function bindPlan(){
 window.Hub={
   init(){
     $("#app").classList.add("on");
-    const fromHash=()=>show((location.hash||"#home").slice(1));
-    window.addEventListener("hashchange",fromHash);
-    fromHash();
+    window.addEventListener("hashchange",showFromHash);
+    showFromHash();
     $("#menu-btn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
     $("#reset-all").addEventListener("click",()=>{
       if(!confirm("Reset all saved worksheets, checklists and favorites on this device?")) return;

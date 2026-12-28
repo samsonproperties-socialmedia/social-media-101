@@ -92,6 +92,8 @@ story += [P("Instagram bio AI prompt", "h2"),
  P("Act as my personal branding strategist. Interview me one question at a time to uncover what makes me distinctive as a real estate agent. Ask about my geographic market, years of experience, measurable achievements, professional background, languages, specialties, personal interests, ideal clients and available client resources."),
  P("Identify my strongest differentiators and write five distinct Instagram bios within the 150-character bio limit. Include Samson Properties and a specific call to action. Recommend a searchable display name separately."),
  P("Do not invent achievements or use generic phrases such as local expertise, personalized guidance, passionate about real estate, dream home or start your journey. Prioritize specific facts, personality and business objectives."),
+ P("Quick Instagram bio prompt", "h2"),
+ P(DATA["quickBioPrompt"].replace("\n", "<br/>")),
  P("Introductory post framework", "h2")] + bullets([
  "Slide 1: Get to know me.","Slide 2: Where I am from and where I am based.",
  "Slide 3: My background before real estate.","Slide 4: Why I became a real estate agent.",
@@ -142,8 +144,11 @@ for i, (t, c, body) in enumerate(DATA["prompts"], 1):
     story += [P(f"Prompt {i:02d}: {t} ({c})", "h2")]
     for para in body.split("\n\n"):
         story.append(P(para.replace("\n", "<br/>")))
+    if i == 2:
+        story += [P("Quick Instagram bio prompt (Personal branding)", "h2"),
+                  P(DATA["quickBioPrompt"].replace("\n", "<br/>"))]
 build("03-prompt-library.pdf", "ChatGPT Prompt Library",
-      "Social Media 101 | Samson Properties HQ2U | 15 copy-ready prompts", story)
+      "Social Media 101 | Samson Properties HQ2U | 15 copy-ready prompts plus quick bio prompt", story)
 
 # PDF 04
 story = [P("Free and paid features differ by tool. Check current pricing on each official site. Links in this PDF are clickable.")]

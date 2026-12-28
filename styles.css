@@ -121,3 +121,6 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding:2rem 0;color:var
 .bio-contact svg{width:16px;height:16px}
 .bio-foot{text-align:center;margin:.7rem 0 0}
 .bio-legal{text-align:center;margin:.25rem 0 0;font-size:.64rem;color:#93a7b4;font-weight:600}
+
+.anchor-card{scroll-margin-top:96px}
+.anchor-flash{outline:3px solid var(--blue);outline-offset:3px;transition:outline-color .3s}

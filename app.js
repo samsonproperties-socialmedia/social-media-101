@@ -352,7 +352,8 @@ register("m01",()=>{
       .map(b=>`<div class="card" style="margin:0"><h3>${b[0]}</h3><p style="white-space:pre-line">${esc(b[1])}</p>${copyBtn(b[1],"Copy example")}</div>`).join("")}
   </div>
   <h2>Instagram bio AI prompt</h2>
-  <div class="card"><p style="white-space:pre-line">${esc(bioPrompt)}</p>${copyBtn(bioPrompt,"Copy prompt")}</div>
+  <div class="card anchor-card" id="prompt-02"><h3>Prompt 02: Write your Instagram bio</h3><p style="white-space:pre-line">${esc(bioPrompt)}</p>${copyBtn(bioPrompt,"Copy prompt")}</div>
+  <div class="card anchor-card" id="prompt-bio-quick"><h3>Quick Instagram bio prompt</h3><p style="white-space:pre-line">${esc(D.quickBioPrompt)}</p>${copyBtn(D.quickBioPrompt,"Copy prompt")}</div>
   <h2>Create your introductory pinned post</h2>
   <p>An introductory Reel or carousel gives new profile visitors a chance to get to know you in under a minute. Three approaches work well: a trending introductory Reel, a personal storytelling carousel, or a conversational talking-head video.</p>
   <div class="grid c3">${D.inspiration.filter(i=>i[0].startsWith("Introductory")).map(i=>extCard(i[1],i[2],"","Watch on Instagram")).join("")}</div>
