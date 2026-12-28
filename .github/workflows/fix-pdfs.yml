@@ -1,0 +1,15 @@
+name: Fix PDF names
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp downloads/01-personal-branding.pdf downloads/01-personal-branding-profile-optimization.pdf
+          cp downloads/07-meta-advertising.pdf downloads/07-meta-advertising-starter-guide.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -m "Match PDF filenames to hub download links" && git push
