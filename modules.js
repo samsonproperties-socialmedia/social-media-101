@@ -354,7 +354,7 @@ let current="home";
 function renderNav(){
   $("#main-nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}" class="${n[0]===current?"active":""}">${n[2]?`<span class="num">${n[2]}</span>`:""}${esc(n[1])}</a>`).join("");
 }
-const ANCHOR_ROUTES={"prompt-02":"m04","prompt-bio-quick":"m04"};
+const ANCHOR_ROUTES={"prompt-02":"m04","prompt-bio-quick":"m04","intro-examples":"m02","inspiration":"m02"};
 function show(id,anchor){
   if(!VIEWS[id]) id="home";
   current=id;

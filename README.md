@@ -60,9 +60,11 @@ Note: a public GitHub Pages site is public to anyone with the link. There is no 
 See the Dec 28, 2026 edit round: 10 sections, no progress or completion tracking (toolkit, not a course), Content Planning and Performance Tracking section removed, Liinks pricing corrected (paid only, Starter $5/month), phone mockup at normal phone proportions with internal scroll, Hook Hotline, Buffer trending-audio and Canva listing-template links on Sources, Canva listing templates also linked from the Section 06 Canva tool card, confident statistics source list. PDFs contain clickable link annotations where links exist. No em dashes in site or PDF copy.
 
 
-## Stable prompt links for QR codes
+## Stable links for QR codes
 
 - Prompt 02, Write your Instagram bio: `https://samsonproperties-socialmedia.github.io/social-media-101/#prompt-02`
 - Quick Instagram bio prompt: `https://samsonproperties-socialmedia.github.io/social-media-101/#prompt-bio-quick`
+- Introductory Reels and carousels examples: `https://samsonproperties-socialmedia.github.io/social-media-101/#intro-examples`
+- Full inspiration library: `https://samsonproperties-socialmedia.github.io/social-media-101/#inspiration`
 
-Both open the AI Prompt Library, expand or highlight the prompt, and scroll to its copy button. The same prompt cards also appear in Section 01. Do not rename these anchor IDs, or printed QR codes will break.
+The prompt links open the AI Prompt Library, expand or highlight the prompt, and scroll to its copy button. The same prompt cards also appear in Section 01. The intro-examples and inspiration links open Section 02 and scroll to and highlight that part of the inspiration library. Do not rename these anchor IDs, or printed QR codes will break.

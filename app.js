@@ -385,9 +385,11 @@ register("m02",()=>{
   </div>
   <div class="card"><h2>The 80/20 content strategy</h2>
   <p>Aim for roughly <strong>80% professional content</strong> and <strong>20% personal content</strong>. Treat it as a flexible starting point, not a strict rule. Personality should still come through in professional content, and personal content can teach or entertain beyond real estate: a useful AI tool, a money-saving discovery, a travel recommendation, a parenting tip, a favorite local restaurant, a productivity shortcut, or something interesting you recently learned.</p></div>
+  <div class="anchor-card" id="inspiration">
   <h2>Real estate content inspiration library</h2>
-  <p class="muted">Real examples, organized by type. Links open the original posts.</p>
-  ${[...new Set(D.inspiration.map(i=>i[0]))].map(cat=>`<h3>${esc(cat)}</h3><div class="grid c3">${D.inspiration.filter(i=>i[0]===cat).map(i=>extCard(i[1],i[2],"",i[1].includes("Reel")?"Watch Reel":"Open example")).join("")}</div>`).join("")}
+  <p class="muted">Real examples, organized by type. Links open the original posts. <a class="small" href="#inspiration">Direct link to the inspiration library</a></p>
+  ${[...new Set(D.inspiration.map(i=>i[0]))].map(cat=>{const intro=cat.startsWith("Introductory");return `<div${intro?' class="anchor-card" id="intro-examples"':""}><h3>${esc(cat)}</h3>${intro?'<p class="muted">Scan-ready examples for your introduction post. <a class="small" href="#intro-examples">Direct link to these examples</a></p>':""}<div class="grid c3">${D.inspiration.filter(i=>i[0]===cat).map(i=>extCard(i[1],i[2],"",i[1].includes("Reel")?"Watch Reel":"Open example")).join("")}</div></div>`}).join("")}
+  </div>
   <h2>Content idea library</h2>
   <p class="muted">68 ideas, including a Listings category with format, hook and CTA for house listing content. Search, filter, save favorites, or let the generator pick for you. Always verify listing details and follow brokerage, MLS and Fair Housing rules before posting.</p>
   <input type="search" id="idea-search" placeholder="Search 68 ideas..." aria-label="Search content ideas">
