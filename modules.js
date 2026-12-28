@@ -328,6 +328,7 @@ register("sources",()=>`<p class="eyebrow">References</p><h1>Sources & Further R
   <li><strong>42% more engagement for real photos.</strong> Picmim image performance study, 200 posts across 50 business accounts, 2026. <a href="https://blog.picmim.com/blog/do-ai-generated-social-media-images-actually-perform-better-data-study" target="_blank" rel="noopener">Read the Picmim study</a></li>
   <li><strong>38% of U.S. consumers refuse to engage with AI-generated content.</strong> Bain &amp; Company, <em>You Can Trust Us: Established Media's Edge in the AI Age</em>, 2026. <a href="https://www.fastcompany.com/91663008/gen-zs-hate-for-ai-grows-53-reject-ai-content-says-report" target="_blank" rel="noopener">Read the Bain findings</a></li>
   <li><strong>Visible AI in marketing costs trust.</strong> Klaviyo and Datalily consumer survey of 8,000 consumers, December 2025, reported by EMARKETER. <a href="https://www.emarketer.com/content/visible-ai-marketing-four-times-more-likely-cost-brands-trust-than-build" target="_blank" rel="noopener">Read the EMARKETER report</a></li>
+  <li><strong>2x more people sign up when you use simple words.</strong> Landing pages written at a 5th-7th grade reading level converted at 11.1%, compared with 5.3% for professional-level copy. Unbounce Conversion Benchmark Report, based on 41,000 landing pages. <a href="https://unbounce.com/landing-pages/whats-a-good-conversion-rate/" target="_blank" rel="noopener">Read the Unbounce finding</a></li>
   </ul></div>
   ${footer()}`);
 

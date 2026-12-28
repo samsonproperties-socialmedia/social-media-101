@@ -57,7 +57,7 @@ Note: a public GitHub Pages site is public to anyone with the link. There is no 
 
 ## Verified locally
 
-See the Dec 28, 2026 edit round: 10 sections, no progress or completion tracking (toolkit, not a course), Content Planning and Performance Tracking section removed, Liinks pricing corrected (paid only, Starter $5/month), phone mockup at normal phone proportions with internal scroll, Hook Hotline, Buffer trending-audio and Canva listing-template links on Sources, Canva listing templates also linked from the Section 06 Canva tool card, confident statistics source list. PDFs contain clickable link annotations where links exist. No em dashes in site or PDF copy.
+See the Dec 28, 2026 edit round: 10 sections, no progress or completion tracking (toolkit, not a course), Content Planning and Performance Tracking section removed, Liinks pricing corrected (paid only, Starter $5/month), phone mockup at normal phone proportions with internal scroll, Hook Hotline, Buffer trending-audio and Canva listing-template links on Sources, Canva listing templates also linked from the Section 06 Canva tool card, confident statistics source list, including the Unbounce simple-words finding (5th-7th grade copy at 11.1% versus professional-level copy at 5.3%, 41,000 landing pages). PDFs contain clickable link annotations where links exist. No em dashes in site or PDF copy.
 
 
 ## Stable links for QR codes
