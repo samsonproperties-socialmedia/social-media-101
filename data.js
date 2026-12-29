@@ -1,16 +1,21 @@
 /* Central content data. Edit lists here to update the hub without touching layout code. */
 window.HUB_DATA = {
 modules:[
-{id:"m01",n:"01",t:"Personal Branding & Profile Optimization",d:"Discover what makes you different and turn it into a profile people remember."},
-{id:"m02",n:"02",t:"Content Ideas & Inspiration",d:"68 ideas including listings, three pillars, and real examples to learn from."},
-{id:"m03",n:"03",t:"Hooks, Captions & Calls to Action",d:"Give people a reason to stop scrolling, then tell them what to do next."},
-{id:"m04",n:"04",t:"AI Prompt Library",d:"15 copy-ready prompts. Use AI behind the scenes, stay human on camera."},
-{id:"m05",n:"05",t:"Filming, Editing & Content Creation",d:"Start with your phone. A beginner production guide and Reel planner."},
-{id:"m06",n:"06",t:"Recommended Tools & Resources",d:"The toolkit from class, with official links."},
-{id:"m07",n:"07",t:"Lead Generation & Automation",d:"Turn engagement into conversations, appointments and relationships."},
-{id:"m08",n:"08",t:"Build Your Own Link-in-Bio Website",d:"A copyable prompt plus a beginner GitHub Pages walkthrough."},
-{id:"m09",n:"09",t:"Meta Advertising",d:"Organic vs paid, campaign structure, budgets and calculators."},
-{id:"m10",n:"10",t:"Your 30-Day Action Plan",d:"Four weeks, one clear checklist you can work through at your own pace."}],
+{id:"audience",n:"1",cat:"Getting Started",t:"Find Your Target Audience",d:"Learn who you want to reach and what they need from you."},
+{id:"brand",n:"2",cat:"Getting Started",t:"Build Your Personal Brand",d:"Use your story, experience and personality to be remembered."},
+{id:"platforms",n:"3",cat:"Getting Started",t:"Choose Your Social Media Platforms",d:"Pick a simple starting point. You do not need to be everywhere."},
+{id:"profiles",n:"4",cat:"Getting Started",t:"Set Up & Optimize Your Social Media Profiles",d:"Set up Instagram and Facebook, then make your profile clear and easy to act on."},
+{id:"how",n:"5",cat:"Getting Started",t:"How Social Media Works",d:"Learn what platforms show people and how real growth happens."},
+{id:"strategy",n:"6",cat:"Getting Started",t:"Build Your Social Media Strategy",d:"Make a simple plan for what to post and how often."},
+{id:"ideas",n:"7",cat:"Create Content",t:"Content Ideas & Inspiration",d:"Ideas including listings, plus real examples to learn from."},
+{id:"hooks",n:"8",cat:"Create Content",t:"Hooks, Captions & Calls to Action",d:"Give people a reason to stop scrolling, then tell them what to do next."},
+{id:"filming",n:"9",cat:"Create Content",t:"Filming & Editing Videos",d:"Start with your phone. Film clearly and edit with CapCut."},
+{id:"prompts",n:"10",cat:"Create Content",t:"AI Prompt Library",d:"Copy-ready prompts. Use AI behind the scenes, stay human on camera."},
+{id:"linkbio",n:"11",cat:"Grow Your Business",t:"Build Your Link-in-Bio Page",d:"Give visitors one clear place to take the next step."},
+{id:"leads",n:"12",cat:"Grow Your Business",t:"Generate Leads & Automate Messages",d:"Turn views into conversations, then follow up in person."},
+{id:"ads",n:"13",cat:"Grow Your Business",t:"Facebook & Instagram Ads",d:"Learn organic posts, boosted posts and Ads Manager."},
+{id:"results",n:"14",cat:"Grow Your Business",t:"Understand Your Social Media Results",d:"Learn which numbers matter and track them each month."},
+{id:"plan",n:"15",cat:"Grow Your Business",t:"Your 30-Day Action Plan",d:"Four weeks of clear steps you can do at your own pace."}],
 ideas:[
 ["Monthly market update","Market insights"],["First-time homebuyer mistakes","Buyer education"],["Seller preparation checklist","Seller education"],["What $500K buys in your market","Property marketing"],["Neighborhood walkthrough","Local expertise"],["Creative listing tour","Property marketing"],["Favorite features of a property","Property marketing"],["Behind the scenes at a showing","Personal branding"],["Home inspection tips","Buyer education"],["Closing day recap","Community"],
 ["Real estate myths","Educational entertainment"],["Frequently asked buyer questions","Buyer education"],["Frequently asked seller questions","Seller education"],["What happens after an offer is accepted","Buyer education"],["Home staging tips","Seller education"],["How to prepare for listing photography","Seller education"],["Local restaurant spotlight","Local expertise"],["Favorite coffee shop","Local expertise"],["Upcoming community events","Community"],["Local parks and amenities","Local expertise"],
@@ -98,16 +103,19 @@ prompts:[
 ["Build a link-in-bio website","Website","Use GitHub Pages to build me a professional, mobile-friendly link-in-bio website for my real estate business.\n\nI am a real estate agent with Samson Properties. Interview me one question at a time to gather information about my personal brand, geographic market, professional experience, contact information, social media accounts and available client resources.\n\nI want my website to reflect my personality and professional identity, with a clean, modern design that is easy to navigate.\n\nInclude the following features:\n- Professional headshot and short introduction\n- Brokerage affiliation\n- Clickable phone and email buttons\n- Explore homes for sale\n- Request a home valuation\n- Schedule a free consultation\n- Buyer and seller inquiry forms\n- Client testimonials\n- Downloadable resources\n- Social media links\n- Required brokerage disclosures and privacy information\n\nConnect my inquiry forms to a secure form service that sends submissions directly to my email.\n\nOptimize the website for mobile devices, search engines and my local geographic market.\n\nWalk me through creating my GitHub account, publishing my website through GitHub Pages and making future updates.\n\nTest all links and forms before publishing.\n\nI have no coding experience, so guide me through the entire process in simple, easy-to-understand steps."]],
 quickBioPrompt:"Write my Instagram bio in 150 characters or less.\n\nI am a Realtor with Samson Properties.\nI help [target audience] in [area].\nHighlight [experience + achievements].\nEnd with a powerful call to action to tap my link below.",
 tools:[
+["Instagram","https://www.instagram.com","Share Reels, photos, carousels and Stories. Build trust and help people find you.","Free to use."],
+["Facebook","https://www.facebook.com","Share posts, Reels and local updates with your community through a business Page.","Free to use."],
+["Linktree","https://linktr.ee","A ready-made link-in-bio page with free and paid options.","Free tier available; paid plans add design and features."],
 ["ChatGPT","https://chatgpt.com","Content strategy, brainstorming, scripting, captions, research assistance and performance analysis.","Free tier available; paid plans add features."],
 ["Notion","https://www.notion.com","Content calendars, idea banks, campaign planning and production tracking. AI-assisted workflows can help you organize and maintain a content strategy.","Free tier available; paid plans add features."],
 ["Canva","https://www.canva.com","Carousels, Reel covers, listing marketing, educational graphics and client resources.","Free tier available; Pro adds templates and tools.",["Canva listing templates","https://www.canva.com/templates/s/listing/"]],
 ["CapCut","https://www.capcut.com","Video editing, subtitles, voiceovers, B-roll and pacing.","Free tier available; Pro adds features."],
 ["Meta Business Suite","https://business.facebook.com/","Manage Instagram and Facebook, schedule posts, review insights and respond to messages.","Free with a Meta business account."],
 ["ManyChat","https://manychat.com","Comment-to-DM automation and delivering requested resources. Help center: https://help.manychat.com/","Free tier available; paid plans raise limits."],
-["Muse","#","AI-assisted website creation, research, planning and productivity. Ask Rachel for the current access route used in class.","Access and pricing vary."],
+["Muse","#","AI-assisted website creation, research, planning and productivity.","Free. Access Muse through your Meta account."],
 ["GitHub","https://github.com","Host a custom static link-in-bio website with GitHub Pages: https://pages.github.com/ Docs: https://docs.github.com/en/pages Ask Muse to build and publish it for you, no coding needed. This is a free alternative to the paid version of Liinks.co, and it can be more customized than the free Linktree option.","Free for public repositories and GitHub Pages."],
 ["Liinks","https://liinks.co","A prebuilt link-in-bio platform for agents who prefer a ready-made solution. There is no free plan. Paid plans start with Starter at $5/month ($48/year). Pro is $12/month. A 14-day trial is available.","Paid only: Starter $5/month ($48/year), Pro $12/month, 14-day trial."],
-["BoldTrail","https://boldtrail.com","Agent websites, property searches, CRM and marketing tools that support social media lead generation and follow-up. Share property search links, direct followers to your agent website, capture buyer and seller inquiries, organize leads and follow up.","Availability depends on your brokerage setup."],
+["BoldTrail","https://boldtrail.com","Agent websites, property searches, CRM and marketing tools that support social media lead generation and follow-up. Share property search links, direct followers to your agent website, capture buyer and seller inquiries, organize leads and follow up.",""],
 ["Cardinal Nest","https://cardinalnest.net/","Marketing templates, design resources and educational materials that support social media content creation.","Agent access through Cardinal Nest."]],
 inspiration:[
 ["Introductory Reels and carousels","Allow Me to Reintroduce Myself","https://www.instagram.com/p/CYUj3LxqrwY/?hl=en"],
@@ -122,13 +130,5 @@ inspiration:[
 ["Listing content","Listing walkthrough with voiceover","https://www.instagram.com/p/Dg8XyJ-zc0-/?hl=en"],
 ["Listing content","Listing walkthrough with agent talking","https://www.instagram.com/p/DgAZRhYOnhD/"],
 ["Listing content","Agent talking listing walkthrough","https://www.instagram.com/p/DXqGZ2tDBtw/?hl=en"]],
-leadMagnets:[["First-time buyer guide","BUYER"],["Seller preparation checklist","SELL"],["Home valuation","VALUE"],["Featured listing details","HOME"],["Fairfax neighborhood guide","FAIRFAX"],["Relocation checklist","MOVE"],["Open house information","TOUR"],["New construction guide","NEW"],["Home maintenance checklist","CHECKLIST"],["Local market report","MARKET"]],
-downloads:[
-["PDF 01","Personal Branding & Profile Optimization","Branding journal, audience worksheet, profile audit, bio prompt, introductory post framework and Highlight recommendations.","downloads/01-personal-branding.pdf"],
-["PDF 02","Content Ideas, Hooks & CTAs","All 68 content ideas including 18 listing ideas, hook library, CTA library, content pillars and publishing checklist.","downloads/02-content-ideas-hooks-ctas.pdf"],
-["PDF 03","ChatGPT Prompt Library","All 15 detailed prompts plus the quick Instagram bio prompt, ready to copy from the printed page or the hub.","downloads/03-prompt-library.pdf"],
-["PDF 04","Social Media Tools & Setup Guide","Recommended tools, practical applications, official links and setup instructions.","downloads/04-tools-setup-guide.pdf"],
-["PDF 05","Lead Generation & Automation","The social media funnel, ManyChat guide, lead magnet ideas and link-in-bio instructions.","downloads/05-lead-generation.pdf"],
-["PDF 06","Your 30-Day Social Media Action Plan","Four-week checklist and weekly content planner.","downloads/06-30-day-action-plan.pdf"],
-["PDF 07","Meta Advertising Starter Guide","Advertising overview, campaign structure, budget examples, planning worksheet and official resources.","downloads/07-meta-advertising.pdf"]]
+leadMagnets:[["First-time buyer guide","BUYER"],["Seller preparation checklist","SELL"],["Home valuation","VALUE"],["Featured listing details","HOME"],["Fairfax neighborhood guide","FAIRFAX"],["Relocation checklist","MOVE"],["Open house information","TOUR"],["New construction guide","NEW"],["Home maintenance checklist","CHECKLIST"],["Local market report","MARKET"]]
 };

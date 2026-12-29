@@ -29,7 +29,6 @@ function worksheet(id,title,fields,rows){
     `<div class="toolbar no-print">
       <button class="btn small" data-ws-copy="${id}">Copy all answers</button>
       <button class="btn ghost small" data-ws-download="${id}">Download</button>
-      <button class="btn ghost small" onclick="window.print()">Print</button>
       <button class="btn ghost small" data-ws-reset="${id}">Reset answers</button>
     </div><p class="small muted">Saved locally in your browser as you type.</p>${genPanel(id)}</div>`;
 }
@@ -248,7 +247,6 @@ function genOutputHtml(id){
       <button class="btn small" data-gen-copy-summary="${id}">Copy result</button>
       <button class="btn small" data-gen-copy-prompt="${id}">Copy prompt for ChatGPT</button>
       <button class="btn ghost small" data-gen-download="${id}">Download both</button>
-      <button class="btn ghost small" onclick="window.print()">Print</button>
       <button class="btn ghost small" data-gen-run="${id}">Regenerate</button>
       <button class="btn ghost small" data-gen-clear="${id}">Clear result</button>
     </div></div>`;
@@ -290,56 +288,55 @@ function register(id,fn){ VIEWS[id]=fn; }
 
 function footer(){
   return `<footer><p class="wordmark">SAMSON PROPERTIES | HQ2U</p>
-  <p>Social Media 101 Digital Resource Hub<br>Created by Rachel Vieira, Social Media Manager, Samson Properties<br>2027</p>
+  <p>Social Media 101 Digital Resource Hub</p><p><strong>Rachel Vieira</strong><br>Social Media Manager at Samson Properties<br>2027</p>
   <p>Educational resources for Samson Properties agents.</p></footer>`;
 }
 function moduleHead(m,intro){
-  return `<p class="eyebrow">Section ${m.n}</p><h1>${esc(m.t)}</h1><p class="serif" style="font-size:1.15rem">${esc(intro||m.d)}</p>
-  <div class="toolbar no-print"><button class="btn ghost small" onclick="window.print()">Print this section</button></div>`;
+  return `<p class="eyebrow">${m.n?("Lesson "+m.n):"Resources"}</p><h1>${esc(m.t)}</h1><p class="serif" style="font-size:1.15rem">${esc(intro||m.d)}</p>
+`;
 }
 
 /* ---------- HOME ---------- */
 register("home",()=>{
+  const cats=["Getting Started","Create Content","Grow Your Business"];
   return `<div class="hero"><p class="eyebrow">Samson Properties | HQ2U</p>
   <h1>Your Social Media 101 Toolkit</h1>
-  <p>Everything you need to put what you have learned into action. Explore resources, discover content ideas, develop your personal brand and build a social media strategy that supports your real estate business. Dip into any section, any time. This is a toolkit to come back to, not a course to finish.</p>
+  <p>Welcome to the Samson Social Media Toolkit! This is your go-to resource for learning how to use social media to grow your real estate business.</p>
+  <p>Learn how to set up your Instagram and Facebook accounts, write a strong Instagram bio, choose the right platforms, build a social media strategy, edit videos with CapCut and set up your link in bio.</p>
+  <p>You'll also find easy-to-follow guides, links to real content examples, catchy hooks and creative ideas for your next post.</p>
+  <p>Whether you're new to social media or looking to improve your skills, this toolkit will help you build your brand, connect with your audience and show up online with confidence.</p>
+  <div class="toolbar"><a class="btn" href="#audience">I'm New to Social Media</a><a class="btn ghost" href="#ideas">I'm Ready to Create Content</a><a class="btn ghost" href="#linkbio">I'm Ready to Grow My Business</a><a class="btn" href="#plan">Your 30-Day Action Plan</a></div>
   </div>
-  <div class="card"><h2>Welcome</h2>
-  <p>This resource hub reiterates what you learned in class, and more.</p>
-  <p>Use it at your own pace for practical tools, content ideas, prompts and step by step guides you can apply to your own business.</p></div>
-  <h2>Toolkit sections</h2>
-  <div class="grid c2">${D.modules.map(m=>`<button class="mod-card" data-go="${m.id}"><span class="num">${m.n}</span>
-    <h3>${esc(m.t)}</h3><p class="muted small">${esc(m.d)}</p></button>`).join("")}</div>
+  <div class="card"><h2>Why social media helps</h2><p style="font-size:1.12rem">You already have the knowledge, experience and relationships. Social media helps you share them with a larger audience.</p>
+  <div class="grid c3">${[["Visibility","Help people discover you."],["Trust","Give people confidence in your abilities."],["Credibility","Show what you know."],["Community","Build meaningful connections."],["Lead generation","Start conversations with potential clients."],["Stay top of mind","Give people a reason to remember you."]].map(x=>`<div class="mini-card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div>
+  ${cats.map(cat=>`<h2>${cat}</h2><div class="grid c2">${D.modules.filter(m=>m.cat===cat).map(m=>`<button class="mod-card" data-go="${m.id}"><span class="num">${m.n}</span><h3>${esc(m.t)}</h3><p class="muted small">${esc(m.d)}</p></button>`).join("")}</div>`).join("")}
   <section class="dashboard-resources" aria-labelledby="dashboard-resources-heading">
   <div class="section-divider" aria-hidden="true"></div>
   <p class="eyebrow">Keep handy</p>
   <h2 id="dashboard-resources-heading">Resources</h2>
   <div class="grid c3">
-    ${extCard("Downloadable PDFs","#downloads","Seven printable guides and worksheets.","Open library").replace('target="_blank" rel="noopener"',"")}
+    ${extCard("Recommended Tools","#tools","Start here, planning and business tools with official links.","Open tools").replace('target="_blank" rel="noopener"',"")}
     ${extCard("Compliance & best practices","#compliance","Fair Housing, advertising, privacy and licensing basics.","Read").replace('target="_blank" rel="noopener"',"")}
     ${extCard("Sources & further reading","#sources","Official platform guidance and research references.","Read").replace('target="_blank" rel="noopener"',"")}
+    ${extCard("Stay Connected","#connected","Follow Samson Properties and Cardinal Title Group.","Follow").replace('target="_blank" rel="noopener"',"")}
   </div>
   </section>${footer()}`;
 });
 
 /* ---------- SECTION 01 ---------- */
-register("m01",()=>{
-  const m=D.modules[0];
+register("brand",()=>{
+  const m=D.modules[1];
   const journal=["Where did you grow up?","Where do you currently live?","What geographic markets do you serve?","What did you do before real estate?","Why did you become a real estate agent?","How many years of real estate experience do you have?","What professional achievements are you proud of?","What languages do you speak?","What are your real estate specialties?","Who is your ideal client?","What are your hobbies and personal interests?","What do people frequently ask you for advice about?","What makes your professional background distinctive?","What do you want to be known for?","What resources can you offer potential clients?","What topics could you confidently talk about on camera?","What experiences have shaped who you are today?"];
   const bioPrompt="Act as my personal branding strategist. Interview me one question at a time to uncover what makes me distinctive as a real estate agent. Ask about my geographic market, years of experience, measurable achievements, professional background, languages, specialties, personal interests, ideal clients and available client resources.\n\nIdentify my strongest differentiators and write five distinct Instagram bios within the 150-character bio limit. Include Samson Properties and a specific call to action. Recommend a searchable display name separately.\n\nDo not invent achievements or use generic phrases such as local expertise, personalized guidance, passionate about real estate, dream home or start your journey. Prioritize specific facts, personality and business objectives.";
   return moduleHead(m)+`
-  <div class="card"><h2>Discover what makes you different</h2>
+  <div class="card"><h2>Discover what makes you different</h2><p>Your personal brand is how people know, remember and describe you. Your experience, personality, interests and knowledge of your local area can all be part of your brand.</p>
   <p>Every agent has a unique combination of professional experience, personality, interests, geographic expertise and life experiences. Those differentiators should inform your personal brand and your content strategy. Specific beats generic. "Former teacher, 12 years in Fairfax classrooms, now helping first-time buyers in Northern Virginia" tells a story. "Passionate about helping you find your dream home" could describe anyone.</p></div>
-  <h2>Personal branding journal</h2>
+  <h2>Personal branding journal</h2><p class="muted">The questions cover your background, your real estate experience, your personality, what makes you different, and what you want to be known for.</p>
   ${worksheet("journal","Your branding journal",journal)}
-  <h2>Identify your target audience</h2>
-  <p>Knowing who you serve helps you create relevant content instead of posting for everyone and reaching no one. All marketing and advertising must comply with Fair Housing requirements. Target by geography, life stage needs and services you offer, never by protected characteristics.</p>
-  ${worksheet("audience","Target audience worksheet",["Geographic market","Buyer or seller focus","Real estate specialties","Common client questions","Client challenges","Relevant educational topics","Business objectives","Content opportunities"])}
   <h2>Instagram profile audit</h2>
   <div class="card">${checklist("audit",["My profile picture is current and authentically represents how I look in person.","My profile picture does not look artificially AI-generated.","My display name includes relevant searchable information.","My bio communicates specific differentiators.","My brokerage affiliation is clearly displayed.","My bio includes a relevant call to action.","My link in bio works.","My Instagram and Facebook professional accounts are connected.","My Highlights are organized and current.","I have pinned an introductory post.","My contact information is accurate.","Two-factor authentication is enabled."])}</div>
   <h2>Instagram bio inspiration</h2>
   <div class="grid c2">
-    ${extCard("Walther Johnson","https://www.tiktok.com/@waltherjohnson","Study audience-specific messaging, Spanish-language content, geographic relevance and direct lead generation.","View profile")}
     ${extCard("Chris Perry","https://www.instagram.com/chrisperryrealestate/?hl=en","Another real estate personal branding and Instagram bio inspiration example.","View profile")}
   </div>
   <h2>Instagram bio examples</h2>
@@ -356,7 +353,7 @@ register("m01",()=>{
   <div class="card anchor-card" id="prompt-bio-quick"><h3>Quick Instagram bio prompt</h3><p style="white-space:pre-line">${esc(D.quickBioPrompt)}</p>${copyBtn(D.quickBioPrompt,"Copy prompt")}</div>
   <h2>Create your introductory pinned post</h2>
   <p>An introductory Reel or carousel gives new profile visitors a chance to get to know you in under a minute. Three approaches work well: a trending introductory Reel, a personal storytelling carousel, or a conversational talking-head video.</p>
-  <div class="grid c3">${D.inspiration.filter(i=>i[0].startsWith("Introductory")).map(i=>extCard(i[1],i[2],"","Watch on Instagram")).join("")}</div>
+  <div class="grid c2"><div class="card" style="margin:0"><h3>Option 1: Introductory Reel</h3><p>Use your voice, personality and story. Speak to one new follower.</p></div><div class="card" style="margin:0"><h3>Option 2: Introductory carousel</h3><p>Use real photos and short words on each slide. Pin it to the top of your profile when it is live.</p></div></div><div class="grid c3">${D.inspiration.filter(i=>i[0].startsWith("Introductory")).map(i=>extCard(i[1],i[2],"","Watch on Instagram")).join("")}</div>
   <h3>Introductory carousel template</h3>
   ${worksheet("intro-carousel","Customize your 8-slide outline",["Slide 1: Get to know me.","Slide 2: Where I am from and where I am based.","Slide 3: My background before real estate.","Slide 4: Why I became a real estate agent.","Slide 5: My experience and specialties.","Slide 6: A little about my life outside real estate.","Slide 7: My favorite local places or personal interests.","Slide 8: How to connect with me."])}
   <div class="card"><h3>Introductory Reel framework</h3>
@@ -371,15 +368,16 @@ register("m01",()=>{
   <p>Highlights keep valuable Stories on your profile beyond their original 24-hour availability. Recommended categories: Meet Me, Buy With Me, List With Me, Client Love, Local Life and Personal Interests. You can add Travel, Family, Fitness, Faith, Fashion, Pets, Food, Hobbies or Giving Back.</p>
   <p>Clickable Story link stickers can send visitors to buyer inquiry forms, seller inquiry forms, home searches, home valuations, consultation booking pages and client resources. Keep Highlights current, remove expired information, and get permission before sharing client content.</p></div>
   <div class="card"><h3>Your link in bio is the funnel. QR codes are not.</h3>
-  <p>People viewing your post are already on their phone, so they cannot scan a QR code on their own screen. Nobody is grabbing a second phone or screenshotting your post to scan it later. On Facebook, Instagram and TikTok, send people one of two ways: <strong>tap the link in bio</strong>, or <strong>comment a keyword to get a DM</strong>. Save QR codes for printed flyers, signs, slides and TV screens. <a href="#qr-codes">See when and where to use QR codes</a>.</p></div>
+  <p>People viewing your post are already on their phone, so a QR code on that same screen adds extra steps. Most people will not grab a second phone or screenshot your post to scan it later. On Facebook, Instagram and TikTok, send people one of two ways: <strong>tap the link in bio</strong>, or <strong>comment a keyword to get a DM</strong>. Save QR codes for printed flyers, signs, slides and TV screens. <a href="#qr-codes">See when and where to use QR codes</a>.</p></div>
   ${footer()}`;
 });
 
 /* ---------- SECTION 02 ---------- */
-register("m02",()=>{
-  const m=D.modules[1];
+register("ideas",()=>{
+  const m=D.modules[6];
   const cats=["All",...new Set(D.ideas.map(i=>i[1]))];
   return moduleHead(m)+`
+  <div class="card"><h2>Five content formats</h2><div class="grid c3">${[["Reels","Short videos for storytelling, education and discovery."],["Carousels","Multiple slides people can swipe through."],["Stories","Short updates, polls, questions and links."],["Single-image posts","Announcements, milestones and photos."],["Live videos","Real-time conversations and Q&A sessions."]].map(x=>`<div class="mini-card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div>
   <div class="grid c3">
     <div class="card" style="margin:0"><h3>Personality</h3><p>Build familiarity and connection.</p></div>
     <div class="card" style="margin:0"><h3>Expertise</h3><p>Build credibility and trust.</p></div>
@@ -389,7 +387,7 @@ register("m02",()=>{
   <p>Aim for roughly <strong>80% professional content</strong> and <strong>20% personal content</strong>. Treat it as a flexible starting point, not a strict rule. Personality should still come through in professional content, and personal content can teach or entertain beyond real estate: a useful AI tool, a money-saving discovery, a travel recommendation, a parenting tip, a favorite local restaurant, a productivity shortcut, or something interesting you recently learned.</p></div>
   <div class="anchor-card" id="inspiration">
   <h2>Real estate content inspiration library</h2>
-  <p class="muted">Real examples, organized by type. Links open the original posts. <a class="small" href="#inspiration">Direct link to the inspiration library</a></p>
+  <p class="muted">Real examples, organized by type. Links open the original posts. Watch the first few seconds, note the hook, and look at the call to action at the end. <a class="small" href="#inspiration">Direct link to the inspiration library</a></p>
   ${[...new Set(D.inspiration.map(i=>i[0]))].map(cat=>{const intro=cat.startsWith("Introductory");return `<div${intro?' class="anchor-card" id="intro-examples"':""}><h3>${esc(cat)}</h3>${intro?'<p class="muted">Scan-ready examples for your introduction post. <a class="small" href="#intro-examples">Direct link to these examples</a></p>':""}<div class="grid c3">${D.inspiration.filter(i=>i[0]===cat).map(i=>extCard(i[1],i[2],"",i[1].includes("Reel")?"Watch Reel":"Open example")).join("")}</div></div>`}).join("")}
   </div>
   <h2>Content idea library</h2>
@@ -408,14 +406,26 @@ register("m02",()=>{
   <div class="card"><h2>Repurpose your content</h2>
   <p>One well-planned piece can create many publishing opportunities. Example: a long-form YouTube video about Fairfax Circle becomes an Instagram Reel, a Facebook Reel, a TikTok video, an educational carousel, Instagram Stories and a local resource guide.</p>
   <p><strong>Example CTA:</strong> Comment FAIRFAX and I will send you the full neighborhood guide. ${copyBtn("Comment FAIRFAX and I will send you the full neighborhood guide.")}</p></div>
+  <div class="card"><h2>Market properties creatively</h2><p>A traditional listing flyer puts every detail in one busy image. A social media listing carousel is cleaner: one room or one feature on each slide, with a reason to keep swiping.</p>
+  <div class="grid c3"><div class="mini-card"><h3>Listing carousel</h3><p>One room or feature per slide. End with price, open house details and a clear next step.</p></div><div class="mini-card"><h3>Narrated walkthrough</h3><p>Film the home, then add your voice over the video.</p></div><div class="mini-card"><h3>Agent-led tour</h3><p>Start with an interesting feature and guide viewers through the home.</p></div></div>
+  <p>Use accurate listing details. Get permission for photos and client stories. Follow brokerage and MLS rules.</p></div>
+  <div class="card"><h2>How to find and use trends</h2><p>Save posts and audio you like. Look for a format you can adapt to real estate, not a trend you have to force. Check what is current in the <a href="https://buffer.com/resources/trending-instagram-audio/" target="_blank" rel="noopener">Buffer trending Instagram audio guide</a> and the <a href="https://www.instagram.com/shannonmckinstrie/" target="_blank" rel="noopener">Hook Hotline</a> broadcast channel from Shannon McKinstrie.</p><p>Music you can use in an organic post may not be licensed for commercial use or paid ads. Check the license before you use it to promote your business.</p></div>
   ${footer()}`;
 });
 
 /* ---------- SECTION 03 ---------- */
-register("m03",()=>{
-  const m=D.modules[2];
+register("hooks",()=>{
+  const m=D.modules[7];
   const cats=["All",...new Set(D.hooks.map(h=>h[1]))];
   return moduleHead(m)+`
+  <div class="grid c3"><div class="card" style="margin:0"><h3>Hook</h3><p>The first words, text or image. It gives people a reason to stop scrolling.</p></div><div class="card" style="margin:0"><h3>Caption</h3><p>The words under your post. Add context, local detail and one next step.</p></div><div class="card" style="margin:0"><h3>Call to action</h3><p>One clear next step, like save this, send this, comment a word, or tap the link in bio.</p></div></div>
+  <div class="card reel-card"><h2>What makes a good Reel?</h2>
+  <div class="reel-row"><span class="reel-num">1</span><div><h3>Hook</h3><p>Give people a reason to stop scrolling.</p><p class="muted">"Before you spend money renovating your home, watch this."</p></div></div>
+  <div class="reel-row"><span class="reel-num">2</span><div><h3>Value</h3><p>Teach something useful, entertain or tell a story.</p><p class="muted">Explain three updates sellers can consider before listing their homes.</p></div></div>
+  <div class="reel-row"><span class="reel-num">3</span><div><h3>Call to action</h3><p>Give viewers a clear next step.</p><p class="muted">"Save this for when you're ready to sell."</p></div></div></div>
+  <div class="card"><h2>How to keep people watching</h2><div class="grid c3">${["Cut long pauses.","Add subtitles.","Show different camera angles.","Use supporting footage.","Tell a story.","Deliver useful information throughout the video."].map(x=>`<div class="mini-card"><p><strong>${x}</strong></p></div>`).join("")}</div>
+  <h3>Before you create a post</h3><ol><li>Who is it for?</li><li>What value does it provide?</li><li>Why would someone watch it?</li><li>What do I want to achieve?</li></ol></div>
+  <div class="card"><h2>A complete Reel example</h2><p><strong>Spoken hook:</strong> "Before you spend money renovating your home, watch this."</p><p><strong>Text hook:</strong> 3 updates to consider before you list.</p><p><strong>Visual hook:</strong> You open the front door and walk toward the kitchen.</p><p><strong>Value:</strong> Paint, lighting and a deep clean. Explain what each one helps buyers notice.</p><p><strong>Call to action:</strong> "Save this for when you're ready to sell."</p><p><strong>Caption:</strong> Selling in Fairfax? Start with paint, lighting and a deep clean before you plan a big remodel. Save this checklist, and tap the link in my bio to schedule a free consultation. #FairfaxVA #NorthernVirginiaRealEstate</p><p>On Instagram, send people to the link in bio. On Facebook, you can also add a clickable link in the post.</p></div>
   <div class="card"><h2>Give people a reason to stop scrolling</h2>
   <p>Effective hooks combine a specific audience, a relevant topic or problem, and a compelling reason to keep watching.</p>
   <p><span class="pill">Weak</span> Homebuying tips you should know.</p>

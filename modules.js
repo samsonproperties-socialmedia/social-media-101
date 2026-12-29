@@ -24,14 +24,14 @@ function linkBioExample(){
       </ul>
       <p class="small muted">Scroll inside the phone to see the full page. Demo only, buttons do not link anywhere and reviews shown are illustrative. Yours would connect to your booking page, home search, valuation page, inquiry forms, real reviews and phone number.</p>
     </div>
-    <div class="bio-phone" role="img" aria-label="Illustrative link-in-bio page for Rachel Vieira, Northern Virginia Realtor at Samson Properties, with consultation, home search, valuation, buyer and seller cards, a featured listing, illustrative client reviews, a free guide, and call or text buttons.">
+    <div class="bio-phone" role="img" aria-label="Educational mockup of a link-in-bio page using Rachel Vieira as the example profile at Samson Properties, with consultation, home search, valuation, buyer and seller cards, a featured listing, illustrative client reviews, a free guide, and call or text buttons.">
       <div class="bio-notch"></div>
       <div class="bio-screen">
         <div class="bio-hero">
           <img class="bio-photo" src="assets/rachel-headshot.jpg" alt="Rachel Vieira">
           <p class="bio-name">Rachel Vieira</p>
-          <p class="bio-sub">Northern Virginia Realtor<br><span>Samson Properties</span></p>
-          <p class="bio-tag">Helping Northern Virginia buy and sell with confidence.</p>
+          <p class="bio-sub">Educational mockup<br><span>Samson Properties</span></p>
+          <p class="bio-tag">Example profile only. Replace this with your own market, proof and links.</p>
           <div class="bio-socials" aria-hidden="true">
             <span>${icon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>')}</span>
             <span>${icon('<path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.6l.5-3.5H13V9a1 1 0 0 1 1-1z"/>')}</span>
@@ -76,22 +76,26 @@ function linkBioExample(){
 
 
 /* ---------- SECTION 04 ---------- */
-register("m04",()=>{
+register("prompts",()=>{
   const cats=["All",...new Set(D.prompts.map(p=>p[1]))];
-  return moduleHead(D.modules[3])+`
-  <p class="muted">Search or filter, then copy. Replace bracketed placeholders like [MARKET] with your details before sending.</p>
+  return moduleHead(D.modules.find(m=>m.id==="prompts"))+`
+  <div class="card"><h2>How to use a prompt</h2><ol><li>Open ChatGPT.</li><li>Copy a prompt.</li><li>Paste it into ChatGPT.</li><li>Replace the information inside brackets.</li><li>Review the answer and make it sound like you.</li></ol></div>
+  <div class="grid c2"><div class="card" style="margin:0"><h3>AI can help with</h3><ul><li>Brainstorming</li><li>Research</li><li>Scripting</li><li>Captions</li><li>Planning</li><li>Organization</li></ul></div><div class="card" style="margin:0"><h3>Your content should still reflect</h3><ul><li>Your voice</li><li>Your personality</li><li>Your experiences</li><li>Your expertise</li><li>Real photos and videos</li></ul></div></div>
+  <p class="muted">Search or filter, then copy. Replace bracketed placeholders like [MARKET] with your details before sending. Verify facts and protect confidential client information. Never paste private client details into AI tools.</p>
   <input type="search" id="prompt-search" placeholder="Search prompts..." aria-label="Search prompts">
   <div class="filters" id="prompt-filters">${cats.map((c,i)=>`<button class="chip ${i===0?"on":""}" data-prompt-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
   <div class="card anchor-card" id="prompt-bio-quick"><span class="pill">Personal branding</span><h2>Quick Instagram bio prompt</h2><p style="white-space:pre-line">${esc(D.quickBioPrompt)}</p>${copyBtn(D.quickBioPrompt,"Copy prompt")} <a class="small" href="#prompt-bio-quick">Direct link to this prompt</a></div>
   <div id="prompt-list"></div>
-  <div class="card"><h2>Using AI effectively</h2>
-  <p>Use AI behind the scenes for brainstorming, organization, research assistance, scripting, captions, content planning, editing assistance and performance analysis. Keep the human-facing content human: authentic photographs, original video footage and your personal experiences.</p>
-  <p>As covered in class, audiences reward real people and real places, and visible AI imagery can cost trust. Let AI help you plan and polish. Let your face, voice and market knowledge carry the post. Verify every fact AI gives you before publishing, and never let it invent credentials, listings or statistics.</p></div>
+  <h2>More prompts for your strategy</h2>
+  ${[["Build an audience persona","Interview me one question at a time to build an audience persona for my real estate business with Samson Properties. Ask who I want to reach, what areas I serve, what they need help with, their questions and concerns, their goals, hobbies, weekend routines, favorite local places, events they may enjoy, resources they may find useful, questions they search for online, platforms they use, and videos they would watch, save or share. Then summarize the persona, suggest real estate and lifestyle content topics, and write five hooks. Label assumptions clearly and tell me how to test them with conversations, polls and insights. Follow Fair Housing guidance and do not use protected characteristics for targeting or exclusion."],
+  ["Create a social media strategy","Act as my social media strategist. I am a real estate agent with Samson Properties serving [MARKET]. My audience is [AUDIENCE], my specialties are [SPECIALTIES], and I can post [NUMBER] times per week. Build a simple strategy using Personality, Expertise and Properties, with about 80% professional and 20% personal content. Include goals, topics, formats, hooks, calls to action and a weekly workflow I can keep up with."],
+  ["Develop recurring content series","Help me create three recurring social media series for [AUDIENCE] in [MARKET]. For each series, give it a clear name, explain who it helps, list the first five episode ideas, and write a hook and call to action for each episode. Keep the ideas realistic to film with a phone."],
+  ["Create a weekly content workflow","Build a weekly content workflow for a busy real estate agent who can post [NUMBER] times per week. Include time blocks for choosing topics, writing hooks, filming, editing, captions, scheduling, replying to comments and reviewing results. Keep the total time realistic and tell me what I can batch."]].map(p=>`<details><summary>${esc(p[0])} <span class="pill">Strategy</span></summary><p style="white-space:pre-line">${esc(p[1])}</p>${copyBtn(p[1],"Copy prompt")}</details>`).join("")}
   ${footer()}`;
 });
 
 /* ---------- SECTION 05 ---------- */
-register("m05",()=>moduleHead(D.modules[4])+`
+register("filming",()=>moduleHead(D.modules[8])+`
   <div class="card"><h2>You can start with your phone</h2>
   <p>Expensive equipment is unnecessary for getting started.</p>
   <ul><li>Clean the camera lens before every shoot.</li><li>Film vertically for Reels, TikTok and Shorts.</li>
@@ -114,7 +118,7 @@ register("m05",()=>moduleHead(D.modules[4])+`
   <li>Remove unnecessary pauses and filler words.</li><li>Rearrange clips so the strongest line opens the video.</li>
   <li>Add B-roll over your talking footage.</li><li>Record a voiceover if needed.</li>
   <li>Generate automatic captions.</li><li>Correct caption errors, especially names and numbers.</li>
-  <li>Add on-screen text for your hook.</li><li>Add appropriately licensed music.</li>
+  <li>Add on-screen text for your hook.</li><li>Adjust audio levels so your voice is clear and music stays low.</li><li>Add appropriately licensed music.</li>
   <li>Export a vertical video, 1080 by 1920.</li></ol>
   <p><a class="btn small" href="https://www.capcut.com/download-guidance" target="_blank" rel="noopener">Download CapCut</a>
   <a class="btn small ghost" href="https://www.youtube.com/watch?v=j5_471mO14c" target="_blank" rel="noopener">Learn to edit CapCut on your desktop</a>
@@ -133,6 +137,14 @@ register("m05",()=>moduleHead(D.modules[4])+`
   <li><strong>Captions:</strong> in the lower third, high enough to stay clear of your caption, username and the like, comment and share buttons.</li>
   <li>Keep logos, prices and calls to action away from the very top and very bottom edges.</li>
   <li>Preview before you post. If text sits under a button, move it up.</li></ul></div>
+  <div class="card"><h2>Film it well, in simple terms</h2><div class="grid c3">
+  <div class="mini-card"><h3>Face a window</h3><p>Light on your face looks clear. A window behind you makes you look dark.</p></div>
+  <div class="mini-card"><h3>Camera at eye level</h3><p>Prop your phone up. Do not film down at yourself.</p></div>
+  <div class="mini-card"><h3>Film vertical</h3><p>Use tall video for Reels, TikTok and Shorts.</p></div>
+  <div class="mini-card"><h3>Clear audio</h3><p>Stay close to the phone. Pick a quiet place.</p></div>
+  <div class="mini-card"><h3>Safe text</h3><p>Keep words away from the top and bottom buttons.</p></div>
+  <div class="mini-card"><h3>No face needed</h3><p>Film property tours, local places and supporting clips. Add a voiceover or make a photo carousel.</p></div></div>
+  <p><strong>On-screen text</strong> is the hook or title people see on the video. <strong>Subtitles</strong> are the words you say, shown as text. The <strong>caption</strong> is the written post under the video.</p></div>
   <h2>Interactive Reel planner</h2>
   ${worksheet("reel","Plan your Reel",["Topic","Target audience","Objective","Verbal hook","Text hook","Visual hook","Key talking points","A-roll","B-roll","CTA","Caption","Filming date","Publishing date"])}
   <h2>Pre-filming checklist</h2>
@@ -142,9 +154,9 @@ register("m05",()=>moduleHead(D.modules[4])+`
   ${footer()}`);
 
 /* ---------- SECTION 06 ---------- */
-register("m06",()=>moduleHead(D.modules[5])+`
+register("tools",()=>moduleHead({n:"",t:"Recommended Tools",d:"The toolkit from class, with official links."})+`
   <p class="muted">Free and paid features differ by tool. Nothing here promises every feature is free. Check current pricing on each official site.</p>
-  <div class="grid c2">${D.tools.map(t=>`<div class="card" style="margin:0"><h3>${esc(t[0])}</h3><p>${esc(t[2])}</p><p class="small muted">${esc(t[3])}</p>${t[1]&&t[1]!=="#"?`<a class="btn small" href="${esc(t[1])}" target="_blank" rel="noopener">Open ${esc(t[0])}</a>`:`<span class="pill">Ask Rachel for access details</span>`}${t[4]?` <a class="btn ghost small" href="${esc(t[4][1])}" target="_blank" rel="noopener">${esc(t[4][0])}</a>`:""}</div>`).join("")}</div>
+  ${[["Start Here",["Instagram","Facebook","Meta Business Suite","Canva","CapCut"]],["Planning and Content",["ChatGPT","Notion","Cardinal Nest","Muse"]],["Growing Your Business",["ManyChat","Linktree","Liinks","BoldTrail","GitHub"]]].map(g=>`<h2>${g[0]}</h2><div class="grid c2">${D.tools.filter(t=>g[1].includes(t[0])).map(t=>`<div class="card" style="margin:0"><h3>${esc(t[0])}</h3><p>${esc(t[2])}</p>${t[3]?`<p class="small muted">${esc(t[3])}</p>`:""}${t[1]&&t[1]!=="#"?`<a class="btn small" href="${esc(t[1])}" target="_blank" rel="noopener">Open ${esc(t[0])}</a>`:`<span class="pill">Free through your Meta account</span>`}${t[4]?` <a class="btn ghost small" href="${esc(t[4][1])}" target="_blank" rel="noopener">${esc(t[4][0])}</a>`:""}</div>`).join("")}</div>`).join("")}
   <h2>Additional platform resources</h2>
   <div class="grid c3">
     ${extCard("Instagram Help Center","https://help.instagram.com/","","Open")}
@@ -156,17 +168,21 @@ register("m06",()=>moduleHead(D.modules[5])+`
   </div>${footer()}`);
 
 /* ---------- SECTION 07 ---------- */
-register("m07",()=>moduleHead(D.modules[6])+`
+register("leads",()=>moduleHead(D.modules[11])+`
+  <div class="card"><h2>Words to know</h2><ul><li><strong>Lead:</strong> a person who shows interest and gives you a way to follow up.</li><li><strong>Direct message (DM):</strong> a private message on Instagram or Facebook.</li><li><strong>Lead generation:</strong> helping interested people take a clear next step.</li><li><strong>Lead magnet:</strong> a useful free resource, like a buyer guide, that someone asks for.</li><li><strong>Automation:</strong> a tool sends a set message when someone comments a keyword.</li></ul>
+  <p><strong>Example:</strong> You post a buyer education Reel and ask viewers to comment BUYER for a buyer's guide. You send the guide, then follow up in person when it fits. Start with manual replies so you learn what people ask. Add automation after the resource and your reply are ready.</p>
+  <div class="step-flow">${["Someone comments a keyword.","The automation is triggered.","The requested resource is delivered by DM.","The person may choose to submit an inquiry.","The agent follows up personally."].map((x,i)=>`<div><span>${i+1}</span><p>${x}</p></div>`).join("")}</div>
+  <p>Make the resource before you promote it. Only message people who asked or agreed to hear from you.</p></div>
   <h2>Turn engagement into business</h2>
   <div class="funnel" aria-label="Social media funnel">
-    <div><strong>Discovery</strong><br><span class="small">Reels, shares, local searches and recommendations</span></div>
+    <p class="muted">Discovery → Profile visit → Trust → Interest → Inquiry → Personal follow-up</p><div><strong>Discovery</strong><br><span class="small">Reels, shares, local searches and recommendations</span></div>
     <div><strong>Trust</strong><br><span class="small">Educational content, personality and expertise</span></div>
     <div><strong>Interest</strong><br><span class="small">Profile visits, Stories, Highlights and engagement</span></div>
     <div><strong>Conversion</strong><br><span class="small">DMs, inquiry forms and appointments</span></div>
     <div><strong>Relationship</strong><br><span class="small">Personal follow-up, client relationships and referrals</span></div>
   </div>
-  <div class="card anchor-card" id="qr-codes"><span class="pill">Remove friction</span><h2>QR codes do not work on social media</h2>
-  <p>Think about how someone is seeing your post. They are already on their phone. They cannot scan a QR code on the same screen they are looking at, and they are not going to grab a second phone or screenshot your post and figure out how to scan it later. Every extra step loses people.</p>
+  <div class="card anchor-card" id="qr-codes"><span class="pill">Remove friction</span><h2>QR codes create extra steps on social media</h2>
+  <p>Think about how someone is seeing your post. They are already on their phone. Scanning a code on the same screen is awkward, and most people will not grab a second phone or screenshot your post to scan it later. Every extra step loses people.</p>
   <p><strong>On social media, use only two funnels:</strong></p>
   <ul><li><strong>Tap the link in bio.</strong> One tap takes them straight to your page, form or resource.</li>
   <li><strong>Comment a keyword to get a DM.</strong> For example: "Comment BUYER and I will send you the guide." The resource lands in their messages.</li></ul>
@@ -174,7 +190,7 @@ register("m07",()=>moduleHead(D.modules[6])+`
     <div><h3>Do not put QR codes on</h3><ul><li>Facebook posts or graphics</li><li>Instagram posts, Reels, Stories or carousels</li><li>TikTok videos or graphics</li><li>Any flyer-style image you are posting to social media</li></ul></div>
     <div><h3>QR codes are great on</h3><ul><li>Printed flyers, postcards and signs</li><li>Open house sheets and business cards</li><li>Presentation slides shown on a screen</li><li>YouTube videos people watch on a TV, where they can point their phone at the screen</li></ul></div>
   </div>
-  <p><strong>The simple test:</strong> can the person point their phone camera at it? If they are viewing on their phone, the answer is no, so use tap link in bio or comment to DM. If it is printed, on a TV, or on a screen across the room, a QR code is perfect. <a class="small" href="#qr-codes">Direct link to this guidance</a></p></div>
+  <p><strong>The simple test:</strong> can the person point their phone camera at it? If they are viewing on their phone, use tap link in bio or comment to DM. If it is printed, on a TV, or on a screen across the room, a QR code is perfect. <a class="small" href="#qr-codes">Direct link to this guidance</a></p></div>
   <div class="card"><h2>ManyChat automation, step by step</h2>
   <p><strong>Example:</strong> you publish a first-time homebuyer Reel. Your CTA says: "Comment BUYER and I will send you my free homebuyer's guide." The keyword triggers an automated DM, the DM delivers the resource, the recipient can optionally submit an inquiry, and you follow up personally with interested prospects who have consented.</p>
   <ol><li>Create a ManyChat account and connect an eligible Instagram or Facebook professional account.</li>
@@ -198,10 +214,10 @@ register("m07",()=>moduleHead(D.modules[6])+`
   ${footer()}`);
 
 /* ---------- SECTION 08 ---------- */
-register("m08",()=>{
+register("linkbio",()=>{
   const prompt=D.prompts[14][2];
-  return moduleHead(D.modules[7])+`
-  <p>You have three simple ways to get a link-in-bio page. Start with whichever fits your comfort level. You can always upgrade later.</p>
+  return moduleHead(D.modules[10])+`
+  <div class="card"><h2>What is a link in bio?</h2><p>It is the one link on your Instagram profile. It should help a visitor take the next step without hunting for it. Good buttons include: schedule a free consultation, explore available homes, what is my home worth, I am looking to buy, I am looking to sell, download my buyer guide, read my client reviews, and call or text me.</p><p>If you already have an agent website, including a BoldTrail website, you can link straight to it. Use your brokerage resources where they fit.</p></div><p>You have three simple ways to get a link-in-bio page. Start with whichever fits your comfort level. You can always upgrade later.</p>
   <div class="grid c3">
     <div class="card" style="margin:0"><h3>Liinks.co</h3><p>A ready-made link-in-bio page you set up from a template. There is no free plan. Starter is $5/month ($48/year) and Pro is $12/month, with a 14-day trial.</p><p><a class="btn small" href="https://liinks.co" target="_blank" rel="noopener">Open Liinks.co</a></p></div>
     <div class="card" style="margin:0"><h3>Linktree</h3><p>Another ready-made option, at linktr.ee. It also has free and paid options. The free version is quick, but design choices are limited.</p><p><a class="btn small" href="https://linktr.ee" target="_blank" rel="noopener">Open Linktree</a></p></div>
@@ -227,6 +243,7 @@ register("m08",()=>{
   <p>GitHub Pages hosts static websites. Working inquiry forms require an external form service or backend. Never expose private credentials, API keys or sensitive client information in public repositories.</p>
   <p><a class="btn small" href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
   <a class="btn ghost small" href="https://docs.github.com/en/pages" target="_blank" rel="noopener">Official documentation</a></p></div>
+  <div class="card"><h2>Add and test your link</h2><ol><li>Copy your live link.</li><li>On Instagram, open Edit profile and paste it in the website or links area.</li><li>On Facebook, add it to your Page intro or website area.</li><li>Open your profile like a visitor and tap the link.</li><li>Tap every button. Send yourself a test inquiry.</li><li>Fix any broken link before you promote it.</li></ol><p>Check current pricing and terms on each service before you pay. Fictional reviews, listings and credentials in examples must stay clearly labeled.</p></div>
   ${footer()}`;});
 })();
 
@@ -234,10 +251,10 @@ register("m08",()=>{
 (function(){
 const {D,$,esc,store,toast,copyText,download,checklist,worksheet,wsText,copyBtn,extCard,register,VIEWS,footer,moduleHead}=window.HubCore;
 
-register("m09",()=>moduleHead(D.modules[8])+`
+register("ads",()=>moduleHead(D.modules[12])+`
   <div class="card"><h2>Organic versus paid content</h2>
   <p><strong>Organic</strong> content reaches people through feeds, search, shares and recommendations without ad spend. <strong>Boosting</strong> puts money behind an existing post with simplified settings. <strong>Meta Ads Manager</strong> campaigns give you full control of objective, audience, placements, budget and measurement. Boosting is easy; Ads Manager is where lead generation gets deliberate.</p></div>
-  <div class="card"><h2>Campaign objectives</h2>
+  <div class="card"><h2>Words to know</h2><ul><li><strong>Organic post:</strong> a normal post with no ad spend.</li><li><strong>Boosted post:</strong> you pay to show an existing post to more people, with simple settings.</li><li><strong>Ads Manager ad:</strong> you build the campaign, audience, budget and ad with more control.</li><li><strong>Campaign:</strong> your goal. <strong>Ad set:</strong> audience, budget and schedule. <strong>Ad:</strong> the video or image, message and call to action.</li></ul></div><div class="card"><h2>Campaign objectives</h2>
   <ul><li><strong>Awareness:</strong> more people in your market know you exist.</li>
   <li><strong>Traffic:</strong> send people to a listing, guide or valuation page.</li>
   <li><strong>Engagement:</strong> comments, shares and profile activity.</li>
@@ -279,26 +296,22 @@ register("m09",()=>moduleHead(D.modules[8])+`
   <li>Fair Housing compliance in creative, copy and targeting.</li></ul></div>
   ${footer()}`);
 
-register("m10",()=>{
+register("plan",()=>{
   const weeks=[
   ["Week 1: Establish your digital presence",["Identify your target audience and geographic market.","Complete your personal branding journal.","Ensure your profile picture is current, authentic and representative of how you look in person. Avoid artificial-looking AI headshots.","Optimize your Instagram display name and bio.","Connect your Instagram and Facebook accounts.","Review and update your link in bio.","Create or organize your Instagram Highlights."]],
   ["Week 2: Develop your content strategy",["Establish your three content pillars.","Create and pin your introductory Reel or carousel.","Brainstorm eight professional and two personal video ideas.","Identify two recurring content series.","Create your content calendar.","Identify relevant calls to action and lead generation opportunities."]],
   ["Week 3: Create and publish",["Batch film your first videos.","Practice editing videos in CapCut.","Publish two to three pieces of content.","Share Instagram Stories throughout the week.","Respond to comments and direct messages.","Engage with local businesses and community accounts.","Experiment with different hooks and content formats."]],
   ["Week 4: Evaluate and improve",["Review your social media insights.","Identify your highest-performing content.","Evaluate watch time, shares, saves and profile visits.","Track inquiries and leads generated.","Identify what your audience wants to see more of.","Develop your content calendar for the following month."]]];
-  return moduleHead(D.modules[9])+`
+  return moduleHead(D.modules.find(m=>m.id==="plan"))+`
   <div class="card"><p>Work through the four weeks at your own pace. Your checkmarks save on this device, so you can come back whenever.</p>
-  <div class="toolbar no-print"><button class="btn ghost small" onclick="window.print()">Print action plan</button>
+  <div class="toolbar no-print">
   <button class="btn ghost small" id="plan-download">Download checklist</button>
   <button class="btn ghost small" id="plan-reset">Reset checklist</button></div></div>
+  <div class="card"><h2>Help for each week</h2><p><a href="#audience">Week 1: Audience</a> · <a href="#brand">Brand</a> · <a href="#profiles">Profiles</a></p><p><a href="#strategy">Week 2: Strategy</a> · <a href="#ideas">Content ideas</a></p><p><a href="#filming">Week 3: Filming and editing</a> · <a href="#hooks">Hooks</a> · <a href="#leads">Leads</a></p><p><a href="#results">Week 4: Results</a> · <a href="#prompts">AI prompts</a></p></div>
   ${weeks.map((w,i)=>`<div class="card"><h2>${w[0]}</h2>${checklist("plan"+i,w[1])}</div>`).join("")}
   ${footer()}`;});
 
 /* ---------- EXTRA PAGES ---------- */
-register("downloads",()=>`<p class="eyebrow">Resource library</p><h1>Downloadable PDFs</h1>
-  <p>Printable guides and worksheets with Samson Properties branding. Links inside the PDFs are clickable.</p>
-  <div class="grid c2">${D.downloads.map(d=>`<div class="card" style="margin:0"><span class="pill">${esc(d[0])}</span><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p><a class="btn small" href="${esc(d[3])}" download>Download PDF</a></div>`).join("")}</div>
-  ${footer()}`);
-
 register("compliance",()=>`<p class="eyebrow">Best practices</p><h1>Social Media Compliance & Best Practices</h1>
   <div class="card"><ul>
   <li><strong>Fair Housing:</strong> never state or imply a preference or limitation based on protected characteristics in content, targeting or neighborhood descriptions. Describe properties and amenities objectively.</li>
@@ -333,8 +346,9 @@ register("sources",()=>`<p class="eyebrow">References</p><h1>Sources & Further R
     ${extCard("Buffer: trending TikTok sounds","https://buffer.com/resources/how-to-find-trending-tiktok-sounds/","How to find trending TikTok sounds, from Buffer.","Open")}
   </div>
   <div class="card"><h2>Statistics cited in class</h2>
-  <p>These are the sources behind the numbers in the Social Media 101 presentation.</p>
+  <p>These are the sources behind the numbers in the Social Media 101 presentation. Each study measured something specific. Treat the findings as guidance, not a guarantee for every post.</p>
   <ul>
+  <li><strong>Authentic visuals help trust.</strong> Getty Images VisualGPS research reports that consumers value authentic visuals. <a href="https://www.gettyimages.com/about/visualgps" target="_blank" rel="noopener">Read about Getty VisualGPS</a></li>
   <li><strong>42% more engagement for real photos.</strong> Picmim image performance study, 200 posts across 50 business accounts, 2026. <a href="https://blog.picmim.com/blog/do-ai-generated-social-media-images-actually-perform-better-data-study" target="_blank" rel="noopener">Read the Picmim study</a></li>
   <li><strong>38% of U.S. consumers refuse to engage with AI-generated content.</strong> Bain &amp; Company, <em>You Can Trust Us: Established Media's Edge in the AI Age</em>, 2026. <a href="https://www.fastcompany.com/91663008/gen-zs-hate-for-ai-grows-53-reject-ai-content-says-report" target="_blank" rel="noopener">Read the Bain findings</a></li>
   <li><strong>Visible AI in marketing costs trust.</strong> Klaviyo and Datalily consumer survey of 8,000 consumers, December 2025, reported by EMARKETER. <a href="https://www.emarketer.com/content/visible-ai-marketing-four-times-more-likely-cost-brands-trust-than-build" target="_blank" rel="noopener">Read the EMARKETER report</a></li>
@@ -351,7 +365,7 @@ register("connected",()=>`<p class="eyebrow">Stay Connected</p><h1>Follow us!</h
     ${extCard("Cardinal Title Group on Instagram","https://www.instagram.com/CardinalTitleGroup","Education, company updates and content inspiration.","Follow")}
     ${extCard("Cardinal Title Group on Facebook","https://www.facebook.com/cardinaltitlegroup","Industry insights, events and real estate resources.","Follow")}
   </div>
-  <div class="card" style="text-align:center"><h2>Show up. Add value. Stay consistent.</h2>
+  <div class="card" style="text-align:center"><h2>Keep learning from real examples.</h2>
   <p>Social media gives you an opportunity to turn visibility into relationships and relationships into business.</p>
   <p>Give people a reason to follow you before they are ready to buy or sell a home.</p>
   <p class="serif" style="font-size:1.3rem">Done is better than perfect. Post. Learn. Improve.</p></div>
@@ -359,13 +373,19 @@ register("connected",()=>`<p class="eyebrow">Stay Connected</p><h1>Follow us!</h
 
 /* ---------- RENDER + INTERACTIONS ---------- */
 const NAV=[["home","Dashboard",""],...D.modules.map(m=>[m.id,m.t,m.n]),
-  ["downloads","Downloadable PDFs",""],["compliance","Compliance & Best Practices",""],
+  ["tools","Recommended Tools",""],["compliance","Compliance & Best Practices",""],
   ["sources","Sources & Further Reading",""],["connected","Stay Connected",""]];
 let current="home";
 function renderNav(){
-  $("#main-nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}" class="${n[0]===current?"active":""}">${n[2]?`<span class="num">${n[2]}</span>`:""}${esc(n[1])}</a>`).join("");
+  let html=`<a href="#home" data-nav="home" class="${current==="home"?"active":""}">Dashboard</a>`;
+  ["Getting Started","Create Content","Grow Your Business"].forEach(cat=>{
+    html+=`<p class="nav-cat">${cat}</p>`+D.modules.filter(m=>m.cat===cat).map(m=>`<a href="#${m.id}" data-nav="${m.id}" class="${m.id===current?"active":""}"><span class="num">${m.n}</span>${esc(m.t)}</a>`).join("");
+  });
+  html+=`<p class="nav-cat">Resources</p>`+[["tools","Recommended Tools"],["compliance","Compliance & Best Practices"],["sources","Sources & Further Reading"],["connected","Stay Connected"]].map(n=>`<a href="#${n[0]}" data-nav="${n[0]}" class="${n[0]===current?"active":""}">${esc(n[1])}</a>`).join("");
+  $("#main-nav").innerHTML=html;
 }
-const ANCHOR_ROUTES={"prompt-02":"m04","prompt-bio-quick":"m04","intro-examples":"m02","inspiration":"m02","qr-codes":"m07"};
+const ANCHOR_ROUTES={"prompt-02":"prompts","prompt-bio-quick":"prompts","intro-examples":"profiles","inspiration":"ideas","qr-codes":"hooks"};
+const ALIASES={"m01":"brand","m02":"ideas","m03":"hooks","m04":"prompts","m05":"filming","m06":"tools","m07":"leads","m08":"linkbio","m09":"ads","m10":"plan"};
 function show(id,anchor){
   if(!VIEWS[id]) id="home";
   current=id;
@@ -386,17 +406,18 @@ function show(id,anchor){
 function showFromHash(){
   const hash=(location.hash||"#home").slice(1);
   if(ANCHOR_ROUTES[hash]) return show(ANCHOR_ROUTES[hash],hash);
-  if(/^prompt-\d{2}$/.test(hash)) return show("m04",hash);
+  if(/^prompt-\d{2}$/.test(hash)) return show("prompts",hash);
+  if(ALIASES[hash]) return show(ALIASES[hash]);
   return show(hash);
 }
 function refreshCheckProgress(){ /* Checkmarks save silently. No progress tracking. */ }
 function bindView(id){
   refreshCheckProgress();
-  if(id==="m02") bindIdeas();
-  if(id==="m03") bindHooks();
-  if(id==="m04") bindPrompts();
-  if(id==="m09") bindCalcs();
-  if(id==="m10") bindPlan();
+  if(id==="ideas") bindIdeas();
+  if(id==="hooks") bindHooks();
+  if(id==="prompts") bindPrompts();
+  if(id==="ads") bindCalcs();
+  if(id==="plan") bindPlan();
 }
 /* Ideas */
 let ideaCat="All";
@@ -493,7 +514,7 @@ function bindPlan(){
   $("#plan-reset").addEventListener("click",()=>{
     if(!confirm("Reset the 30-day checklist?")) return;
     [0,1,2,3].forEach(i=>store.set("check_plan"+i,{}));
-    show("m10"); toast("Checklist reset.");
+    show("plan"); toast("Checklist reset.");
   });
 }
 /* ---------- GLOBAL EVENTS + INIT ---------- */
