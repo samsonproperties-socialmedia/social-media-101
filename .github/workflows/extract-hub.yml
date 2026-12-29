@@ -11,19 +11,21 @@ jobs:
         run: |
           set -e
           rm -rf /tmp/hub && mkdir -p /tmp/hub
-          unzip -q samson-social-media-101-hub.zip -d /tmp/hub
+          unzip -q samson-social-media-101-code.zip -d /tmp/hub
           rm -rf /tmp/hub/__MACOSX
-          count=$(find /tmp/hub -mindepth 1 -maxdepth 1 | wc -l)
-          if [ "$count" = "1" ] && [ -d "$(find /tmp/hub -mindepth 1 -maxdepth 1)" ]; then src=$(find /tmp/hub -mindepth 1 -maxdepth 1); else src=/tmp/hub; fi
-          cp -a "$src"/. .
-          rm -f samson-social-media-101-hub.zip
+          if [ -d /tmp/hub/social-media-101 ]; then src=/tmp/hub/social-media-101; else count=$(find /tmp/hub -mindepth 1 -maxdepth 1 | wc -l); if [ "$count" = "1" ] && [ -d "$(find /tmp/hub -mindepth 1 -maxdepth 1)" ]; then src=$(find /tmp/hub -mindepth 1 -maxdepth 1); else src=/tmp/hub; fi; fi
+          test -f "$src/index.html"
+          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude 'samson-social-media-101-code.zip' "$src"/ ./
+          rm -rf downloads
+          rm -f samson-social-media-101-code.zip samson-social-media-101-hub.zip
           touch .nojekyll
-          find . -maxdepth 3 -type f | sort
+          find . -path ./.git -prune -o -maxdepth 3 -type f -print | sort
           test -f index.html
+          test -d assets/photos
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract Samson Social Media 101 hub files" || exit 0
+          git commit -m "Publish updated Samson Social Media 101 hub" || exit 0
           git push
